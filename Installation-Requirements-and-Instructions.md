@@ -1,23 +1,23 @@
 # Requirements
 * PHP 5.2 or above
 * MySQL
-* [Sass/Scss](http://sass-lang.com) (optional)
-* [Node.js](http://nodejs.org) (npm)
+* [Ruby](https://www.ruby-lang.org/) and [Sass](http://sass-lang.com) (optional)
+* [Node.js](http://nodejs.org) (`npm`)
 
-Once you have npm installed, if you have not already done so, you will want to install the `grunt-cli` package globally.
+If you have not already done so, you will want to install the `grunt-cli` package globally. You'll be using grunt to precompile and concatenate any new templates and associated scripts you add to MailBuilder apart from the default themes provided.
 ```
 $ npm install -g grunt-cli
 ```
-You'll be using grunt to precompile and concatenate any new templates and associated scripts you add to MailBuilder apart from the default themes provided.
 
 # Installation/Setup
 ## Get Dependencies
-Begin by cloning the MailBuilder repo and running
+Begin by cloning the MailBuilder repo and running...
 ```
 $ npm install
 ```
+... in the project folder
 
-## Set Up Database
+## Set up database
 Next, you'll need to setup the MySQL database, tables, and user
 
 Create a new database (or use an existing one ) and create two tables inside there: `emails` and `folders`.
@@ -53,6 +53,10 @@ INSERT INTO `folders` (`id`, `name`) VALUES
 (1, 'Newsletters'),
 (2, 'Transactional');
 ```
+Optionally, you might also want to create a unique user for your MailBuilder tables. 
 
 ## Config file
-Make a copy of the `config.sample.php` file and save it as `config.php`. Change the variables at the top to match your database configuration and other environment variables. When you fetch updates from this repo in future, check the new `config.sample.php` for any additions/changes to your config file.
+Make a copy of the `config.sample.php` file and save it as `config.php`. Change the variables at the top to match your database configuration and other environment variables. When you fetch updates from this repo in future, check the new `config.sample.php` for any additions/changes you might need to make to your config file.
+
+## That's it!
+Have fun with MailBuilder! You can use the pre-installed templates to start creating emails right away, or you can start making your own templates now.
