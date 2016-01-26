@@ -1,1 +1,4 @@
-Welcome to MailBuilder. To learn how to install MailBuilder or create and download templates, check out the links to the other pages in this wiki.
+**Welcome to MailBuilder!**
+
+* [How to install MailBuilder](../Installation-Requirements-and-Instructions)
+* [How to create or download templates](../Templates)
