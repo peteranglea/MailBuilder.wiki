@@ -1,19 +1,19 @@
 By using the [handlebars.js](http://handlebarsjs.com) library and some simple JSON, anyone can create their own MailBuilder templates with ease.
 
-# Creating a MailBuilder template
-Each template is stored in its own folder in the MailBuilder template directory (`/templates` unless you changed it in the config.php file).
+# 1. Creating a MailBuilder template
+Each template is stored in its own folder in the MailBuilder template directory (`/templates` unless you changed it in the `config.php` file).
 
-## Handlebars files
-### Component files
-### Helpers file (optional)
+## 1.a. Handlebars files
+### 1.a.i Component files
+### 1.a.ii Helpers file (optional)
 
-## Required JSON files
-### default.json
-### info.json
+## 1.b Required JSON files
+### 1.b.i default.json
+### 1.b.ii info.json
 
-## Help file (optional)
-### help.html
+## 1.c Help file (optional)
+### 1.c.i help.html
 
-# Downloading a MailBuilder template
+# 2. Downloading templates
 
-# Compiling new templates with Grunt
+# 3. Compiling templates with Grunt
