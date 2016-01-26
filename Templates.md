@@ -16,3 +16,8 @@ Each template is stored in its own folder in the MailBuilder template directory 
 # 2. Downloading templates
 
 # 3. Compiling templates with Grunt
+Before you can use any new templates with MailBuilder, `cd` to the project directory and run:
+```
+$ grunt
+```
+This will precompile all your `.handlebars` files and concatenate all other `.js` and `.json` files into the `/js/build` directory.
