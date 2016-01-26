@@ -19,8 +19,40 @@ $ npm install
 
 ## Set Up Database
 Next, you'll need to setup the MySQL database, tables, and user
-[instructions forthcoming]
-Create a few records in the `folders` table (for now, until a GUI is made for that)
+
+Create a new database (or use an existing one ) and create two tables inside there: `emails` and `folders`.
+```sql
+CREATE TABLE IF NOT EXISTS `emails` (
+  `id` int(11) NOT NULL,
+  `folder` int(11) NOT NULL,
+  `email_name` varchar(200) NOT NULL,
+  `template` varchar(100) NOT NULL,
+  `content` mediumblob,
+  `date_added` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `date_updated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `hash` varchar(100) DEFAULT NULL
+)
+ALTER TABLE `emails`
+  ADD PRIMARY KEY (`id`);
+ALTER TABLE `emails`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+```
+```sql
+CREATE TABLE IF NOT EXISTS `folders` (
+  `id` int(11) NOT NULL,
+  `name` varchar(200) NOT NULL
+)
+ALTER TABLE `folders`
+  ADD PRIMARY KEY (`id`);
+ALTER TABLE `folders`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+```
+Create a few records in the `folders` table (for now, until a GUI is made for that) so that you have a destination for new emails that you create.
+```sql
+INSERT INTO `folders` (`id`, `name`) VALUES
+(1, 'Newsletters'),
+(2, 'Transactional');
+```
 
 ## Config file
 Make a copy of the `config.sample.php` file and save it as `config.php`. Change the variables at the top to match your database configuration and other environment variables. When you fetch updates from this repo in future, check the new `config.sample.php` for any additions/changes to your config file.
