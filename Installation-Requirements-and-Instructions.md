@@ -10,14 +10,14 @@ $ npm install -g grunt-cli
 ```
 
 # Installation/Setup
-## Get Dependencies
+## 1. Get Dependencies
 Begin by cloning the MailBuilder repo and running...
 ```
 $ npm install
 ```
 ... in the project folder
 
-## Set up database
+## 2. Set up database
 Next, you'll need to setup the MySQL database, tables, and user
 
 Create a new database (or use an existing one ) and create two tables inside there: `emails` and `folders`.
@@ -53,10 +53,10 @@ INSERT INTO `folders` (`id`, `name`) VALUES
 (1, 'Newsletters'),
 (2, 'Transactional');
 ```
-Optionally, you might also want to create a unique user for your MailBuilder tables. 
+Optionally, you might also want to create a unique user for your MailBuilder tables (make sure it has write access). 
 
-## Config file
+## 3. Make your config.php file
 Make a copy of the `config.sample.php` file and save it as `config.php`. Change the variables at the top to match your database configuration and other environment variables. When you fetch updates from this repo in future, check the new `config.sample.php` for any additions/changes you might need to make to your config file.
 
-## That's it!
+## 4. That's it!
 Have fun with MailBuilder! You can use the pre-installed templates to start creating emails right away, or you can start making your own templates now.
