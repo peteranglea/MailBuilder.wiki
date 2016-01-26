@@ -12,7 +12,6 @@ Each template is stored in its own folder in the MailBuilder template directory 
 ### 1.b.ii info.json
 
 ## 1.c Help file (optional)
-### 1.c.i help.html
 
 # 2. Downloading templates
 
