@@ -1,1 +1,1 @@
-Welcome to the MailBuilder wiki!
+Welcome to MailBuilder. To learn how to install MailBuilder or create and download templates, check out the links to the other pages in this wiki.
