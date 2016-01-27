@@ -46,7 +46,7 @@ Handlebars.registerHelper('newtemplate-paragraph', function(data) {
 **Put all template helper functions together in a `helpers.js` file.** When Grunt builds your template scripts, it will look for them at that URL.
 
 ## 1.b. Required JSON files
-Apart from the handlebars components and helper file, there are two important JSON file each MailBuilder template **must** have in order to work.
+Apart from the handlebars components and helper file, there are two important JSON files each MailBuilder template **must** have in order to work.
 ### 1.b.i. `info.json`
 The `info.json` file describes the template and the individual components within it. It may be helpful to look at a sample info.json file to get the gist (GitHub pun), but here's the format:
 ```json
@@ -93,11 +93,11 @@ Begin with the `name` attribute which is the human-readable name for your templa
 
 The rest of the file is for describing the `components` in your template. In this sample, there are three listed (although most templates will have _many_ more): `header`, `button`, and `paragraph`. The key for each component object should be the filename of that component without the extension (`.handlebars`). Thus, `header` in this example points to the component at `header.handlebars`, `button` refers to `button.handlebars`, and so on.
 
-Every component needs a human-readable name (this will show in the draggable component list and the Components tab on the edit screen).
+Every component needs a human-readable `name` (this will show in the draggable component list and the Components tab on the edit screen).
 
-Some components will have user-fillable fields (the `{{...}}` handlebars tags), some will not. In this example, `header.handlebars` has no fields, therefore all it needs is a name. `button.handlebars` and `paragraph.handlebars`, however, do have fields so we must list and define them here.
+Some components will have user-fillable `fields` (the `{{...}}` handlebars tags), some will not. In this example, `header.handlebars` has no fields, therefore all it needs is a name. `button.handlebars` and `paragraph.handlebars`, however, do have fields so we must list and define them here.
 
-The key for each field (ie. `text`, `link`, `color`) relate to the component tag by that name (ie. `{{text}}`, `{{link}}`, `{{color}}`).
+The key for each field (ie. `text`, `link`, `color`) relates to the component tag by that name (ie. `{{text}}`, `{{link}}`, `{{color}}`).
 
 Each field must have `value`, `type`, and `label` value pairs.
 * `value` can be left blank unless you want it to be pre-filled.
@@ -107,6 +107,35 @@ Each field must have `value`, `type`, and `label` value pairs.
 If a component has more than one field (like `button.handlebars` in the example above), the field you list first in this file will be what shows in the "peek," the textual preview next to the component name on the edit screen. This is really helpful for finding the component you need to edit in the (potentially) long list of components on the edit screen. We've chosen here to list the `button`'s `text` field first to distinguish it from other buttons in the email that might be labeled differently (ie. "Register", "More info", "Sign up").
 
 ### 1.b.ii. `default.json`
+This second required JSON file is a template for the default layout of this template. When a user starts a new email, this is what they will begin with. Starting with a default template rather than starting from scratch every time will make reduce the possibility of error (assuming your template components are intended to go in a certain, loosely-defined order) and speed up email creation.
+
+The file is essentially a `components` object with an array of components and their associated values which you want to have pre-populated. Again, working from a sample default.json file would be helpful here.
+```json
+{
+  "components": [
+    {
+      "name": "header"
+    },
+    {
+      "name": "logo",
+      "data": {
+        "url": "",
+        "alt": "Logo",
+        "src": "http://placehold.it/200x50"
+      }
+    },
+    {...},
+    {
+      "name": "footer"
+    }
+  ]
+}
+```
+The `name` of each component listed should correspond to one of the components listed in the `info.json` file.
+
+For components with fields, you can list any data you want pre-populated with the `data` object.
+
+This example above creates a default layout that starts with a block of header code, adds a logo and some other components, and finishes with the footer.
 
 ## 1.c. Help file (optional)
 
