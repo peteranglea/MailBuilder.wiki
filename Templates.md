@@ -28,6 +28,21 @@ Handlebars also lets you use ``{{#if foo}}...{{/if}}`` tags for conditional cont
 ```
 
 ### 1.a.ii. Helpers file (optional)
+If you'd like to write a custom javascript function to parse your component's output before adding it to the template, you can utilize [handlebars "helpers"](http://handlebarsjs.com/#helpers). Since all your template components and scripts will be concatenated with the other MailBuilder templates in your app, **you must namespace your helpers** to avoid the possibility of affecting other templates' components.
+
+This example helper function filters line breaks out of a paragraph component and converts them to `<br>`s and also weeds out any `<script>` tags:
+```html
+<!-- paragraph.handlebars -->
+<p>{{{newtemplate-paragraph text}}}</p>
+```
+```javascript
+Handlebars.registerHelper('newtemplate-paragraph', function(data) {
+  var returnValue = data.replace(/\n/g, '<br />');
+  var returnValue = returnValue.replace(/<(\/?)(script)(\s*\/?)>/gi, '&lt;$1$2$3&gt;');
+  return returnValue;
+});
+```
+**Put all template helper functions together in a `helpers.js` file.** When Grunt builds your template scripts, it will look for them at that URL.
 
 ## 1.b. Required JSON files
 ### 1.b.i. default.json
