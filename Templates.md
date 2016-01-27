@@ -144,6 +144,38 @@ Use this file to give user-friendly directions on how to use your template, some
 
 This is a user-facing file. If you want somewhere to document technical details for developers, we recommend simply putting that in a `README.md` file.
 
+## 1.d. Miscellaneous
+You may want the ability to write custom HTML blocks in your templates. If so, include a `code` component in your template. If this exists, all components will include a "Convert to HTML" button.
+
+```html
+<!-- code.handlebars -->
+<!-- Note: using triple-stash to avoid HTML escaping -->
+{{{code}}}
+```
+```json
+// info.json
+/*...*/
+"code": {
+  "name": "Custom HTML",
+  "fields": {
+    "code": {
+      "value": "",
+      "type": "textarea",
+      "label": "HTML"
+    }
+  }
+}
+/*...*/
+```
+
+## 1.e. Testing templates
+Every time you make a change to any of your template files (`.handlebars`, `.json`, `.js`), run `grunt` to assemble everything.
+```bash
+$ grunt
+```
+This will (re-)precompile your handlebars templates and concatenate all your templates scripts into the `/js/build/` directory.
+
+
 # 2. Downloading templates
 To use a template with MailBuilder, start by simply placing all the template files provided in a their own directory under the `/templates` directory. Each template should be in its own directory and they should all be placed directly under the main `/templates` directory. They should not be nested under other templates. The directory structure should look like this.
 ```
