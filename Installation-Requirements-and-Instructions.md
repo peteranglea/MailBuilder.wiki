@@ -58,5 +58,7 @@ Optionally, you might also want to create a unique user for your MailBuilder tab
 ## 3. Make your config.php file
 Make a copy of the `config.sample.php` file and save it as `config.php`. Change the variables at the top to match your database configuration and other environment variables. When you fetch updates from this repo in future, check the new `config.sample.php` for any additions/changes you might need to make to your config file.
 
-## 4. That's it!
-Have fun with MailBuilder! You can use the pre-installed templates to start creating emails right away, or you can start making your own templates now.
+## 4. Get some templates!
+Go download some MailBuilder templates to use. [Here's a good boilerplate template to get you started](https://github.com/peteranglea/mailbuilder-cerberus-fluid). Learn more about [creating and downloading templates here](https://github.com/peteranglea/MailBuilder/wiki/Templates).
+
+**Whew! You made it.** Now you're ready to roll!
