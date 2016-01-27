@@ -14,10 +14,20 @@ Each template is stored in its own folder in the MailBuilder template directory 
 ## 1.c Help file (optional)
 
 # 2. Downloading templates
-
-# 3. Compiling templates with Grunt
-Before you can use any new templates with MailBuilder, `cd` to the project directory and run:
+To use a template with MailBuilder, start by simply placing all the template files provided in a their own directory under the `/templates` directory. Each template should be in its own directory and they should all be placed directly under the main `/templates` directory. They should not be nested under other templates. The directory structure should look like this.
 ```
+/templates
+  /some-template
+  /another-template
+  /templatesfordayz
+```
+If the template is on GitHub, you can do this easily by cloning the template's repo inside the `/templates` directory.
+```bash
+$ cd templates
+$ git clone https://github.com/[some-repo].git
+```
+The last step is to run:
+```bash
 $ grunt
 ```
 This will precompile all your `.handlebars` files and concatenate all other `.js` and `.json` files into the `/js/build` directory.
