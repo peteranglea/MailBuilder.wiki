@@ -1,3 +1,5 @@
+**Complete template building instructions forthcoming. In the meantime, [download this sample template](https://github.com/peteranglea/mailbuilder-cerberus-fluid) to see how it works.**
+
 By using the [handlebars.js](http://handlebarsjs.com) library and some simple JSON, anyone can create their own MailBuilder templates with ease.
 
 # 1. Creating a MailBuilder template
