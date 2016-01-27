@@ -138,6 +138,11 @@ For components with fields, you can list any data you want pre-populated with th
 This example above creates a default layout that starts with a block of header code, adds a logo and some other components, and finishes with the footer.
 
 ## 1.c. Help file (optional)
+The last file you can include with your template is a `help.md` file. If you include this file, a "Help" tab will show on the edit screen.
+
+Use this file to give user-friendly directions on how to use your template, some sample content/code users can copy/paste, or contact information for technical support. 
+
+This is a user-facing file. If you want somewhere to document technical details for developers, we recommend simply putting that in a `README.md` file.
 
 # 2. Downloading templates
 To use a template with MailBuilder, start by simply placing all the template files provided in a their own directory under the `/templates` directory. Each template should be in its own directory and they should all be placed directly under the main `/templates` directory. They should not be nested under other templates. The directory structure should look like this.
