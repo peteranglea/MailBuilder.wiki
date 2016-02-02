@@ -4,7 +4,7 @@
 * [Ruby](https://www.ruby-lang.org/) and [Sass](http://sass-lang.com) (optional)
 * [Node.js](http://nodejs.org) (`npm`)
 
-If you have not already done so, you will want to install the `grunt-cli` package globally. You'll be using grunt to precompile and concatenate any new templates and associated scripts you add to MailBuilder apart from the default themes provided.
+If you have not already done so, you will want to install the `grunt-cli` package globally. You'll be using grunt to precompile and concatenate all template components and associated scripts you add to MailBuilder.
 ```
 $ npm install -g grunt-cli
 ```
