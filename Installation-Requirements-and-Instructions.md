@@ -1,6 +1,6 @@
 # Requirements
 * PHP 5.2 or above
-* MySQL
+* MySQL 5.6 or above
 * [Ruby](https://www.ruby-lang.org/) and [Sass](http://sass-lang.com) (optional)
 * [Node.js](http://nodejs.org) (`npm`)
 
