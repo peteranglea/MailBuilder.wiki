@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS `emails` (
   `folder` int(11) NOT NULL,
   `email_name` varchar(200) NOT NULL,
   `template` varchar(100) NOT NULL,
-  `content` mediumblob,
+  `content` mediumtext,
   `date_added` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `date_updated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `hash` varchar(100) DEFAULT NULL
