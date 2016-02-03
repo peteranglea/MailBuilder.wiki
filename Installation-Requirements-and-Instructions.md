@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `emails` (
   `date_added` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `date_updated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `hash` varchar(100) DEFAULT NULL
-)
+);
 ALTER TABLE `emails`
   ADD PRIMARY KEY (`id`);
 ALTER TABLE `emails`
@@ -41,7 +41,7 @@ ALTER TABLE `emails`
 CREATE TABLE IF NOT EXISTS `folders` (
   `id` int(11) NOT NULL,
   `name` varchar(200) NOT NULL
-)
+);
 ALTER TABLE `folders`
   ADD PRIMARY KEY (`id`);
 ALTER TABLE `folders`
