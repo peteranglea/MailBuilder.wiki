@@ -1,6 +1,6 @@
 # Requirements
 * PHP 5.2 or above
-* MySQL 5.6 or above
+* MySQL (preferably 5.6 or above)
 * [Ruby](https://www.ruby-lang.org/) and [Sass](http://sass-lang.com) (optional)
 * [Node.js](http://nodejs.org) (`npm`)
 
@@ -46,6 +46,23 @@ ALTER TABLE `folders`
   ADD PRIMARY KEY (`id`);
 ALTER TABLE `folders`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT,AUTO_INCREMENT=3;
+```
+**Note:** If you are using MySQL < 5.6, it will throw an error on the multiple datetime fields. MailBuilder will also work with the following query for lesser versions of MySQL, you just won't have the benefit of using the date_added field.
+```sql
+--
+-- FOR VERSIONS OF MYSQL < 5.6 ONLY!
+--
+CREATE TABLE IF NOT EXISTS `emails` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `folder` int(11) NOT NULL,
+  `email_name` varchar(200) COLLATE utf8_bin NOT NULL,
+  `template` varchar(100) COLLATE utf8_bin NOT NULL,
+  `content` mediumtext COLLATE utf8_bin,
+  `date_added` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `date_updated` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `hash` varchar(100) COLLATE utf8_bin DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=5 ;
 ```
 Create a few records in the `folders` table (for now, until a GUI is made for that) so that you have a destination for new emails that you create.
 ```sql
